@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #060f0d;
+  }
+
+  body {
+    font-family: var(--font-sans), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    /* Default dark bg — white sections override explicitly */
+    background-color: #060f0d;
+    color: #ffffff;
+  }
+
+  /* Film grain overlay — global, across all sections */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9000;
+    opacity: 0.036;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px;
+  }
+}
+
+@layer utilities {
+  /* Emerald palette */
+  .bg-emerald-bg   { background-color: #060f0d; }
+  .bg-emerald-dark { background-color: #0a1a15; }
+  .bg-emerald-card { background-color: rgba(9, 22, 17, 0.82); }
+
+  /* Gold */
+  .text-gold  { color: #c9a961; }
+  .border-gold { border-color: #c9a961; }
+
+  /* Glassmorphism card */
+  .bg-glass {
+    background: rgba(9, 22, 17, 0.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  /* Gold divider */
+  .gold-divider {
+    width: 40px;
+    height: 1px;
+    background-color: #c9a961;
+    opacity: 0.5;
+  }
+
+  /* Typography helpers */
+  .section-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: #c9a961;
+  }
+
+  /* Scroll indicator animation */
+  .animate-breathe {
+    animation: breathe 2.5s ease-in-out infinite;
+  }
+}
+
+@layer base {
+  @keyframes breathe {
+    0%, 100% { opacity: 0.18; }
+    50%       { opacity: 0.85; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+}
